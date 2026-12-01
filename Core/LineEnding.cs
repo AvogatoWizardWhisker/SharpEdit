@@ -1,8 +1,19 @@
-﻿using System;
+﻿namespace SharpEdit.Core;
 
-public class Class1
+public enum LineEnding
 {
-	public Class1()
-	{
-	}
+    Lf,
+    CrLf
+}
+
+public static class LineEndingExtensions
+{
+    public static string ToText(this LineEnding ending) =>
+        ending == LineEnding.CrLf ? "\r\n" : "\n";
+
+    public static string Label(this LineEnding ending) =>
+        ending == LineEnding.CrLf ? "CRLF" : "LF";
+
+    public static LineEnding PlatformDefault =>
+        Environment.NewLine == "\r\n" ? LineEnding.CrLf : LineEnding.Lf;
 }
